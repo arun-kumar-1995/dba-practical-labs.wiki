@@ -5,5 +5,5 @@
      - [Archive log](https://github.com/arun-kumar-1995/dba-practical-labs/wiki/Archive-log)
  - ASM 
  - Patching
-     - [Patching 19.3 TO 19.15](https://github.com/arun-kumar-1995/dba-practical-labs/wiki/Patching-19.3-to-19.15)
+     - [Patching 19.3 to 19.15](https://github.com/arun-kumar-1995/dba-practical-labs/wiki/Patching-19.3-to-19.15)
      - [Patching 19.3 To 19.28](https://github.com/arun-kumar-1995/dba-practical-labs/wiki/Patching-19.3-to-19.28)
