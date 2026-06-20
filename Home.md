@@ -8,3 +8,5 @@
      - [Patching 19.3 to 19.15](https://github.com/arun-kumar-1995/dba-practical-labs/wiki/Patching-19.3-to-19.15)
      - [Patching 19.3 To 19.28](https://github.com/arun-kumar-1995/dba-practical-labs/wiki/Patching-19.3-to-19.28)
      - [Patching 19.15 To 19.28](https://github.com/arun-kumar-1995/dba-practical-labs/wiki/Patching-19.15-to-19.28)
+ - Installation
+     -[Install 12cR2 and 19c on same server](https://github.com/arun-kumar-1995/dba-practical-labs/wiki/Install-12cR2-and-19c-on-same-server)
