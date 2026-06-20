@@ -1,6 +1,6 @@
 In this ACTIVITY i will be configure 19C and 12R2 Oracle binaries on Same linux server.  Below are the Server and Installation Configuration.
 
-#### Directory and Server Details
+### Directory and Server Details
 ```bash
 OS = Oracle Linux
 RAM = 8GB
@@ -12,7 +12,7 @@ Oracle Home: /u01/app/oracle/product/12.2.0/dbhome_1
 Oracle 19c in /u02
 Oracle Home: /u02/app/oracle/product/19.0.0/dbhome_1
 ```
-#### Note
+### Note
 
 Here we keep **same Oracle user (`oracle`)** and **same inventory**, but **different ORACLE_BASE / ORACLE_HOME paths** for  different Oracle Binaries
 
@@ -29,7 +29,7 @@ Here we keep **same Oracle user (`oracle`)** and **same inventory**, but **diffe
 9. Install Oracle 12CR2 in `/u01`
 10. Create database with own name
 
-#### Step 1 :  Create Oracle groups and user
+### Step 1 :  Create Oracle groups and user
 
 Login as Root User
 ```bash
@@ -43,7 +43,7 @@ passwd oracle
 
 ```
 
-#### Step 2 :  Create directory structure
+### Step 2 :  Create directory structure
 ```bash
 # Inventory
 mkdir -p /u01/app/oraInventory
@@ -64,7 +64,7 @@ chmod -R 775 /u01 /u02
 ```
 ![img](assets/images/12R2-19c-Oracle-software/1.png)
 
-#### Step 3 : Install OS prerequisites
+### Step 3 : Install OS prerequisites
 ```bash
 yum install -y \
 bc \
@@ -101,7 +101,7 @@ unixODBC-devel
 ```
 ![img](assets/images/12R2-19c-Oracle-software/2.png)
 
-#### Step 4: Configure kernel parameters and limits
+### Step 4: Configure kernel parameters and limits
 Kernel Parameters : `vi /etc/sysctl.conf`
 
 ```bash
@@ -133,7 +133,7 @@ ulimit -a
 ```
 ![img](assets/images/12R2-19c-Oracle-software/3.png)
 
-#### Step 5 : Set Permissive
+### Step 5 : Set Permissive
 Set Enforcing to permissive 
 ```bash
 vi /etc/selinux/config : Set this to permissive
@@ -142,7 +142,7 @@ vi /etc/selinux/config : Set this to permissive
 ```
 ![img](assets/images/12R2-19c-Oracle-software/4.png)
 
-#### Step 6 : Copy Oracle to their home location
+### Step 6 : Copy Oracle to their home location
 After copy and change ownership restart server
 ```bash
 cd /media/sf_software
@@ -162,7 +162,7 @@ chmod -R 775 /u01/app/oracle/product/19.0.0/dbhome_1/LINUX.X64_193000_db_home.zi
 ```
 ![img](assets/images/12R2-19c-Oracle-software/5.png)
 
-#### Step 7: Bash Profile
+### Step 7: Bash Profile
 Switch to Oracle User
 ```bash
 # Create Bash profile
@@ -195,7 +195,7 @@ export ORACLE_HOSTNAME=localhost.localdomain
 ![img](assets/images/12R2-19c-Oracle-software/6.png)
 ![img](assets/images/12R2-19c-Oracle-software/7.png)
 
-#### Step 8 : Install Oracle 19C in /u02
+### Step 8 : Install Oracle 19C in /u02
 Login as Oracle user and Switch  to 19c Oracle Home and Unzip Oracle Software
 
 ```bash
@@ -218,7 +218,7 @@ su - root
 ![img](assets/images/12R2-19c-Oracle-software/9.png)
 ![img](assets/images/12R2-19c-Oracle-software/10.png)
 
-#### Step 9 Install Oracle 12CR2 in `/u01`
+### Step 9 Install Oracle 12CR2 in `/u01`
 Login as Oracle user and Switch  to 12CR2 Oracle Home  and then Unzip Oracle Software
 
 ```bash
@@ -242,7 +242,7 @@ su - root
 ![img](assets/images/12R2-19c-Oracle-software/11.png)
 ![img](assets/images/12R2-19c-Oracle-software/12.png)
 
-#### Step 10 : Create database using dbca
+### Step 10 : Create database using dbca
 
 ```bash
 # Directory and ownership
