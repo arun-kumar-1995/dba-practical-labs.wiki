@@ -218,7 +218,7 @@ su - root
 ![img](assets/images/12R2-19c-Oracle-software/9.png)
 ![img](assets/images/12R2-19c-Oracle-software/10.png)
 
-#### #### Step 9 Install Oracle 12CR2 in `/u01`
+#### Step 9 Install Oracle 12CR2 in `/u01`
 Login as Oracle user and Switch  to 12CR2 Oracle Home  and then Unzip Oracle Software
 
 ```bash
