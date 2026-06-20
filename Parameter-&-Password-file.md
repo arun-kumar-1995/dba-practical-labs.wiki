@@ -8,7 +8,7 @@ CREATE PFILE='/home/oracle/initPROD.ora' FROM SPFILE;
 ls -rtl /home/oracle/
 
 ```
-![img](images/19c-pactical/1.png);
+![img](assets/images/19c-pactical/1.png);
 
 ## Create password file with sys password as oracle1
 
@@ -23,7 +23,7 @@ Using `orapwd` utility we create password file
 
 orapwd file=$ORACLE_HOME/dbs/orapwPROD password=oracle1 entries=5 force=y;
 ```
-![img](images/19c-pactical/2.png);
+![img](assets/images/19c-pactical/2.png);
 
 ## Create parameterfile in different location /u01 & start the DB to up and running condition.
 
@@ -49,8 +49,8 @@ SHOW PARAMETER spfile;
 SELECT name, open_mode FROM v$database;
 
 ```
-![img](images/19c-pactical/3.png);
-![img](images/19c-pactical/4.png);
+![img](assets/images/19c-pactical/3.png);
+![img](assets/images/19c-pactical/4.png);
 
 ## How to check all parameters associated with database?
 To identify all parameters associated with database i will query V$PARAMETER view and Perform Select .

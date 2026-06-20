@@ -30,7 +30,7 @@ WHERE status != 'ACTIVE';
 -- Step 2 - Terminate session
 ALTER SYSTEM KILL SESSION 'sid,serial#' IMMEDIATE;
 ```
-![img](images/19c-pactical/5.png)
+![img](assets/images/19c-pactical/5.png)
 
 * ## How to kill multiple inactive session via script?
 
@@ -62,7 +62,7 @@ SET FEEDBACK ON
 sqlplus / as sysdba
 @/home/oracle/scripts/kill_inactive_session.sql
 ```
-![img](images/19c-pactical/6.png)
+![img](assets/images/19c-pactical/6.png)
 
 * ## Commands to check blocking session?
 To identify Blocking Session I will query v$session and apply filter on blocking session.
