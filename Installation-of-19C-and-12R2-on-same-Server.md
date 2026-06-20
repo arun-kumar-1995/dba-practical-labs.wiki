@@ -1,6 +1,6 @@
 In this ACTIVITY i will be configure 19C and 12R2 Oracle binaries on Same linux server.  Below are the Server and Installation Configuration.
 
-#### Server and Installation Configuration
+#### Directory and Server Details
 ```bash
 OS = Oracle Linux
 RAM = 8GB
