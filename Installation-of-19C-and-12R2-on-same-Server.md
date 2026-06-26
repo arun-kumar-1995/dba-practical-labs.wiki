@@ -12,9 +12,6 @@ Oracle Home: /u01/app/oracle/product/12.2.0/dbhome_1
 Oracle 19c in /u02
 Oracle Home: /u02/app/oracle/product/19.0.0/dbhome_1
 ```
-### Note
-
-Here we keep **same Oracle user (`oracle`)** and **same inventory**, but **different ORACLE_BASE / ORACLE_HOME paths** for  different Oracle Binaries
 
 ## High Level Steps
 
