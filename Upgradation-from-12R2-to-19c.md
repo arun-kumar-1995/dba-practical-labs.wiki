@@ -318,9 +318,153 @@ java -jar /u02/app/oracle/product/19.0.0/dbhome_1/rdbms/admin/autoupgrade.jar -c
 ```
 
 
+## Section 3: Post Upgrade Steps
+
+### Step 1: Confirm database is up and running
+
+```bash
+ps -ef | grep pmon
+
+SELECT instance_name, status FROM v$instance;
+SELECT name, open_mode, cdb FROM v$database;
+SELECT log_mode FROM v$archive_log;
+SELECT banner FROM v$version;
+
+```
+### Step 2:  Check for Alert log
+
+```bash
+find /u02 -name alert*.log
+tail -50f <alert log>
+
+```
+
+### Step 3: Validate Time zone
+```sql
+SELECT * FROM v$timezone_file
+```
+
+### Step 4: Check for Invalid Objects
+
+```sql
+SELECT COUNT(*) AS invalid_count
+FROM all_objects
+WHERE status = 'INVALID';
+
+-- Check with Owner name and Object 
+SELECT 
+  owner, object_type, object_name, status
+FROM dba_objects
+WHERE status = 'INVALID'
+ORDER BY owner, object_type, object_name;
+
+-- Run UTLRP
+@?/rdbms/admin/utlrp.sql
+```
+
+### Step 5: Gather Dictionary statistics
+
+### Step 6: validate listener status and application connectivity
+
+```sql
+-- Get all services
+SELECT name , network_name FROM v$service;
+
+-- Check Listener Status
+ps -ef | grep tns
+LSNRCTL> status 
+
+-- If Not Registered
+ALTER SYSTEM REGISTER;
+
+-- Verify
+LSNRCTL> status
+
+-- check for connectivity
+sqlplus sqlplus system/password@ORCL
+
+-- check for active session
+COLUMN sid FORMAT 9999
+COLUMN serial# FORMAT 999999
+COLUMN oracle_user FORMAT A20
+COLUMN session_status FORMAT A10
+COLUMN os_user FORMAT A15
+COLUMN client_machine FORMAT A25
+COLUMN application_program FORMAT A25
+COLUMN app_module FORMAT A33
+
+-- Check for Active sesion
+SELECT
+    s.sid,
+    s.serial#,
+    s.username  AS oracle_user,
+    s.status    AS session_status,
+    s.osuser    AS os_user,
+    s.machine   AS client_machine,
+    s.program   AS application_program,
+    s.module    AS app_module
+FROM v$session s
+WHERE s.username IS NOT NULL 
+  AND status='ACTIVE';
+```
+
+### Step 7: Take AWR Report 
+Take AWR reports and compare them with the old database version baseline to check whether there is any major performance degradation after the upgrade.
+
+```sql
+cd $ORACLE_HOME/rdbms/admin
+SQL> @awrrpt.sql
+
+```
+
+### Step 8: Check For guaranteed restore point (GRP)
+Verify If GRP Exists, drop it once the upgrade is fully validate.
+
+```sql
+-- check for GRP
+SELECT
+    NAME,
+    SCN,
+    TIME,
+    GUARANTEE_FLASHBACK_DATABASE,
+    STORAGE_SIZE
+FROM V$RESTORE_POINT;
+
+-- If Exits Then DROP
+DROP RESTORE POINT before_19c;
+
+-- Verify After DROP
+SELECT name , guarante_flashback_database
+FROM v$restore_point;
+```
+
+### Step 9: Take BACKUP
+```sql
+rman target /
+
+-- Add Control file and SPFILE into Backup
+CONFIGURE CONTROLFILE AUTOBACKUP ON;
+
+-- Take Backup of database including Archive log
+RMAN> backup database plus archivelog;
+```
+
+#### Verify BACKUP
+```sql
+ SELECT 
+   session_key,  input_type, status,
+	 to_char(START_TIME,'mm/dd/yy hh24:mi') start_time,
+	 to_char(END_TIME,'mm/dd/yy hh24:mi') end_time,
+	 elapsed_seconds/3600 hrs 
+ FROM  V$RMAN_BACKUP_JOB_DETAILS
+ ORDER BY session_key;
+
+```
 
 
 ## Issues Faced
+
+### LOW FRA SPACE FOUND
 In one of the production upgrade activities, the database was generating a high volume of archive logs during the maintenance window.<br> 
 
 I checked FRA usage and archive generation<br>
