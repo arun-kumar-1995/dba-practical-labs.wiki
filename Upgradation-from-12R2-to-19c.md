@@ -217,3 +217,129 @@ CREATE RESTORE POINT before_19c_upgrade GUARANTEE FLASHBACK DATABASE;
 ```
 
 ### Step 15:  Check for High Availability for Oracle
+
+## Section 2 : Upgradation Steps
+Ask Application team to stop the application
+
+### STEP 1 : Validate If Application is stop
+To validate i will check for long running transaction and active session
+
+```sql
+COLUMN sid FORMAT 9999
+COLUMN serial# FORMAT 999999
+COLUMN oracle_user FORMAT A20
+COLUMN session_status FORMAT A10
+COLUMN os_user FORMAT A15
+COLUMN client_machine FORMAT A25
+COLUMN application_program FORMAT A25
+COLUMN app_module FORMAT A33
+
+-- Check for Active sesion
+SELECT
+    s.sid,
+    s.serial#,
+    s.username  AS oracle_user,
+    s.status    AS session_status,
+    s.osuser    AS os_user,
+    s.machine   AS client_machine,
+    s.program   AS application_program,
+    s.module    AS app_module
+FROM v$session s
+WHERE s.username IS NOT NULL 
+  AND status='ACTIVE';
+
+-- Check for long Runnging Sessios
+SELECT 
+  sid, opname, totalwork, sofar,
+  ROUND(sofar/totalwork*100,2) pct_done,
+  time_remaining,
+  ROUND(time_remaining/60,2) min_remaining
+FROM v$session_longops
+WHERE time_remaining > 0
+ORDER BY start_time DESC;
+
+```
+
+### Step 2: Purge Recycle Bin
+```sql
+
+SELECT COUNT(*) AS  FROM dba_recyclebin;
+PURGE dba_recycle_bin;
+
+```
+### Step 3: Directory Creation
+Create Directory where all upgrade logs exists
+
+```bash
+su - root
+cd /u02
+mkdir upgrade_to_19c
+mkdir -p /u02/upgrade_to_19c/global_logs
+
+```
+
+### Step 4: Check java version
+Check for Java version required of upgradation
+```bash
+java -version
+
+```
+
+### Step 5: Create Config file
+
+```bash
+# Find location of autoupgrade utility
+find /u02 -name 'autoupgrade.jar'
+
+java -jar /u02/app/oracle/product/19.0.0/dbhome_1/rdbms/admin/autoupgrade.jar -create_sample_file config
+
+mv create_sample_config arun.cfg 
+vi arun.cfg
+
+SHOW PARAMETER name;
+cat /etc/oratab
+mkdir -p /u02/upgrade_to_19c/arun_upgrade_logs
+```
+### Step 6: Run Different Modes of Upgrade
+
+```bash
+# FOR ANALYZE MODE
+java -jar /u02/app/oracle/product/19.0.0/dbhome_1/rdbms/admin/autoupgrade.jar -config arun.cfg
+-mode ANALYZE
+
+# FOR FIXUPS
+java -jar /u02/app/oracle/product/19.0.0/dbhome_1/rdbms/admin/autoupgrade.jar -config arun.cfg
+-mode FIXUPS
+
+# FOR DEPLOY
+java -jar /u02/app/oracle/product/19.0.0/dbhome_1/rdbms/admin/autoupgrade.jar -config arun.cfg
+-mode DEPLOY
+
+```
+
+
+
+
+## Issues Faced
+In one of the production upgrade activities, the database was generating a high volume of archive logs during the maintenance window.<br> 
+
+I checked FRA usage and archive generation<br>
+
+```sql
+SHOW PARAMETER db_recovery_file_dest;
+SHOW PARAMETER db_recovery_file_dest_size;
+
+SELECT name,
+       space_limit/1024/1024 AS space_limit_mb,
+       space_used/1024/1024 AS space_used_mb,
+       space_reclaimable/1024/1024 AS reclaimable_mb,
+       number_of_files
+FROM v$recovery_file_dest;
+```
+I resolved it by Increased FRA size.
+
+```sql
+ALTER SYSTEM SET db_recovery_file_dest_size = 50G SCOPE=BOTH
+```
+
+
