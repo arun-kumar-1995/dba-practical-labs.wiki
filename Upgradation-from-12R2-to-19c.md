@@ -43,7 +43,7 @@ SELECT version FROM v$instance;
 
 ```sql
 -- For Archive log
-SELECT log_mode FROM v$archive_log;
+SELECT log_mode FROM v$database;
 -- Flashback 
 SELECT flashback_on FROM v$database;
 
@@ -78,14 +78,11 @@ ORDER BY owner, object_type, object_name;
 ps -ef | grep rman
 
 SELECT
-    SESSION_KEY,
-    INPUT_TYPE,
-    STATUS,
-    START_TIME,
-    END_TIME,
-    OUTPUT_DEVICE_TYPE
-FROM V$RMAN_BACKUP_JOB_DETAILS
-ORDER BY START_TIME DESC;
+  session_key, input_type, status, start_time, end_time,
+  output_device_type
+FROM v$rman_backup_job_details
+ORDER BY start_time DESC;
+
 
 -- For IMPDP AND EXPDB
 ps -ef | grep expdp
@@ -106,10 +103,9 @@ I will check using db_resistry_sqlpatch. and If latest patch is not available th
 
 ```sql
 SELECT patch_id,
-       patch_type,
        action,
        status,
-       action_time,
+       action_time, 
        description
 FROM dba_registry_sqlpatch
 ORDER BY action_time;
@@ -146,7 +142,7 @@ FROM dba_data_files;
 ### Step 9: Current FRA utilization
 We check FRA because during upgrade huge amount of logs will be generated so there must be enough space inside FRA.
 ```sql
-
+col name format a20;
 SELECT 
  name, 
  space_limit/1024/1024/1024 AS limit_gb, 
@@ -162,6 +158,11 @@ Must take backup of datafile, Control file, SPFILE and Archive logs.
 ```sql
 archive log list
 rman target /
+SHOW all;
+
+-- configure control file autobackup
+CONFIGURE CONTROLFILE AUTOBACKUP ON;
+
 rman> backup database plus archivelog;
 
 -- Validate Backup
@@ -264,7 +265,7 @@ ORDER BY start_time DESC;
 ```sql
 
 SELECT COUNT(*) AS  FROM dba_recyclebin;
-PURGE dba_recycle_bin;
+PURGE dba_recyclebin;
 
 ```
 ### Step 3: Directory Creation
@@ -301,10 +302,10 @@ cat /etc/oratab
 mkdir -p /u02/upgrade_to_19c/arun_upgrade_logs
 ```
 ### Step 6: Run Different Modes of Upgrade
-
+From 12 Environment, run  19c Upgradation steps
 ```bash
 # FOR ANALYZE MODE
-java -jar /u02/app/oracle/product/19.0.0/dbhome_1/rdbms/admin/autoupgrade.jar -config arun.cfg
+java -jar /u01/app/oracle/product/19.0.0/dbhome_1/rdbms/admin/autoupgrade.jar -config arun.cfg
 -mode ANALYZE
 
 # FOR FIXUPS
@@ -327,7 +328,7 @@ ps -ef | grep pmon
 
 SELECT instance_name, status FROM v$instance;
 SELECT name, open_mode, cdb FROM v$database;
-SELECT log_mode FROM v$archive_log;
+SELECT log_mode FROM v$database;
 SELECT banner FROM v$version;
 
 ```
@@ -348,7 +349,7 @@ SELECT * FROM v$timezone_file
 
 ```sql
 SELECT COUNT(*) AS invalid_count
-FROM all_objects
+FROM dba_objects
 WHERE status = 'INVALID';
 
 -- Check with Owner name and Object 
@@ -422,6 +423,8 @@ Verify If GRP Exists, drop it once the upgrade is fully validate.
 
 ```sql
 -- check for GRP
+COL NAME FORMAT A20;
+COL TIME FORMAT A20;
 SELECT
     NAME,
     SCN,
@@ -434,7 +437,7 @@ FROM V$RESTORE_POINT;
 DROP RESTORE POINT before_19c;
 
 -- Verify After DROP
-SELECT name , guarante_flashback_database
+SELECT name , guarantee_flashback_database
 FROM v$restore_point;
 ```
 
