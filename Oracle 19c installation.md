@@ -1,5 +1,4 @@
-
-## Pre-request
+# Pre-request
 
 - Check OS version
 ```bash
@@ -13,17 +12,17 @@ df -h
 ![img](assets/images/oracle-19c-installation/1.png)
 
 
-## Oracle 19C Installation Steps
+# Oracle 19C Installation Steps
 Follow below steps to install Oracle 19C on Oracle lnux.
 
-### Install Require package
+## 1. Install Require package
 
 ```bash
 yum install -y oracle-database-preinstall-19c
 ```
 ![img](assets/images/oracle-19c-installation/2.png)
 
-###  Verify Installation
+## 2. Verify Installation
 
 ```bash
 rpm -qa | grep oracle-database-preinstall
@@ -52,7 +51,7 @@ This will install Required Packages, create Oracle user, GROUPS (oinstall, dba, 
 
 ![img](assets/images/oracle-19c-installation/3.png)
 
-### Change Oracle Password
+## 3. Change Oracle Password
 
 ```bash
 passwd oracle
@@ -61,7 +60,7 @@ passwd oracle
 ![img](assets/images/oracle-19c-installation/4.png)
 
 
-### Set Enforcing to permessive
+## 4. Set Enforcing to permessive
 
 ```bash
 vi /etc/selinux/config
@@ -70,7 +69,7 @@ enforcing -> Permissive
 ```
 ![img](assets/images/oracle-19c-installation/5.png)
 
-### Directory Creation and set ownership
+## 5. Directory Creation and set ownership
 
 ```bash
 mkdir -p /u01/app/oracle/product/19.0.0/dbhome_1
@@ -86,7 +85,7 @@ ls -ltr /u01
 
 ![img](assets/images/oracle-19c-installation/6.png)
 
-## Copy Oracle Software to Home location
+## 6. Copy Oracle Software to Home location
 
 ```bash
 cd /media/sf_software/
@@ -103,7 +102,7 @@ init 6
 ```
 ![img](assets/images/oracle-19c-installation/7.png)
 
-### Edit Bash profile for Environment set up
+## 7. Edit Bash profile for Environment set up
 
 Once Server is restart then Switch to Oracle User
 ```bash
@@ -133,7 +132,7 @@ env | grep ORA
 ![img](assets/images/oracle-19c-installation/8.png)
 ![img](assets/images/oracle-19c-installation/9.png)
 
-## unzip Oracle Software
+## 8. unzip Oracle Software
 Switch to Oracle User and go to Oracle home location
 
 ```bash
@@ -145,7 +144,7 @@ cd $ORACLE_HOME
 ```
 ![img](assets/images/oracle-19c-installation/10.png)
 
-### Oracle Software Installation
+## 9. Oracle Software Installation
 
 ```bash
 cd $ORACLE_HOME
@@ -154,7 +153,7 @@ cd $ORACLE_HOME
 ```
 ![img](assets/images/oracle-19c-installation/11.png)
 
-### Run Script
+## 10. Run Script
 Login as root and run two scripts.
 ```bash
 su - root
