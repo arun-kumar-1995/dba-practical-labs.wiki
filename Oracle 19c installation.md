@@ -10,25 +10,28 @@ cat /etc/os-release
 free -h
 df -h
 ```
+![img](assets/images/oracle-19c-installation/1.png)
 
 ### Install Require package
 
 ```bash
 yum install -y oracle-database-preinstall-19c
 ```
+![img](assets/images/oracle-19c-installation/2.png)
 
 ###  Verify Installation
 
 ```bash
 rpm -qa | grep oracle-database-preinstall
 
-# Check for Oracle User
-id oracle
-
 # Check for Required package
 rpm -qa | grep gcc
 rpm -qa | grep ksh
 rpm -qa | grep glibc
+
+# Check for Oracle User
+id oracle
+
 
 # Check for Kernel Parameters
 sysctl -a
@@ -37,32 +40,13 @@ sysctl -a
 ulimit -a
 
 # Verify Groups
-getent passwd oracle
 getent group oinstall
 getent group dba
+getent group oper
 ```
-This will install Required Packages, create GROUPS (oracle, dba, oinstall), configure Kernel parameters, User limits.
+This will install Required Packages, create Oracle user, GROUPS (oinstall, dba, oper), configure Kernel parameters, User limits.
 
-### Add OPER Group
-
-```bash
-
-# Check for OPER Group
-grep oper /etc/group
-
-# Check if OPER is added to Oracle
-id oracle
-
-# Add OPER Group
-groupadd oper
-
-# Assign OPER group to Oracle 
-usermod -aG oper oracle
-
-# Verify
-id oracle
-
-```
+![img](assets/images/oracle-19c-installation/3.png)
 
 ### Change Oracle Password
 
@@ -70,7 +54,17 @@ id oracle
 passwd oracle
 
 ```
+![img](assets/images/oracle-19c-installation/4.png)
 
+
+### Set Enforcing to permessive
+
+```bash
+vi /etc/selinux/config
+enforcing -> Permissive
+: wq
+```
+![img](assets/images/oracle-19c-installation/5.png)
 
 ### Directory Creation and set ownership
 
@@ -81,10 +75,33 @@ mkdir -p /u01/app/oraInventory
 # Set Ownership
 chown -R oracle:oinstall /u01
 chmod -R 775 /u01
+
+# Verify
+ls -ltr /u01
 ```
+
+![img](assets/images/oracle-19c-installation/6.png)
+
+## Copy Oracle Software to Home location
+
+```bash
+cd /media/sf_software/
+cp LINUX.X64_193000_db_home.zip /u01/app/oracle/product/19.0.0/dbhome_1
+
+# Set ownership
+chown  -R oracle:oinstall  /u01/app/oracle/product/19.0.0/dbhome_1/LINUX.X64_193000_db_home.zip
+chmod  -R 775 /u01/app/oracle/product/19.0.0/dbhome_1/LINUX.X64_193000_db_home.zip
+
+ls -ltr /u01/app/oracle/product/19.0.0/dbhome_1/ 
+# Restart Server
+init 6
+
+```
+![img](assets/images/oracle-19c-installation/7.png)
 
 ### Edit Bash profile for Environment set up
 
+Once Server is restart then Switch to Oracle User
 ```bash
 cp .bash_profile .bash_profile_oracle
 ls -la | grep bash
@@ -109,41 +126,38 @@ export PATH=$PATH:$ORACLE_HOME/bin
 env | grep ORA
 
 ```
-
-## Copy Oracle Software to Home location
-
-```bash
-
-cp /media/sf_software/LINUX.X64_193000_db_home.zip /u01/app/oracle/product/19.0.0/dbhome_1
-# Set ownership
-chown  -R oracle:oinstall  /u01/app/oracle/product/19.0.0/dbhome_1/LINUX.X64_193000_db_home.zip
-chmod  -R 775 /u01/app/oracle/product/19.0.0/dbhome_1/LINUX.X64_193000_db_home.zip
-
-# Vrrify
-ls -ltr $ORACLE_HOME;
-
-```
+![img](assets/images/oracle-19c-installation/8.png)
+![img](assets/images/oracle-19c-installation/9.png)
 
 ## unzip Oracle Software
 Switch to Oracle User and go to Oracle home location
 
 ```bash
 su - oracle
-
-cd $ORACLE_HOME;
-pwd
-whoami
-
-unzip 
+cd $ORACLE_HOME
+[oracle@localhost dbhome_1]$ pwd
+/u01/app/oracle/product/19.0.0/dbhome_1
+[oracle@localhost dbhome_1]$ unzip LINUX.X64_193000_db_home.zip 
 ```
+![img](assets/images/oracle-19c-installation/10.png)
 
 ### Oracle Software Installation
 
 ```bash
 cd $ORACLE_HOME
-./runInstaller
+./runInstaller -ignorePrereq -waitforcompletion -silent -responseFile ${ORACLE_HOME}/install/response/db_install.rsp   oracle.install.option=INSTALL_DB_SWONLY ORACLE_HOSTNAME=localhost.localdomain UNIX_GROUP_NAME=oinstall INVENTORY_LOCATION=/u01/app/oraInventory SELECTED_LANGUAGES=en,en_GB ORACLE_HOME=${ORACLE_HOME} ORACLE_BASE=${ORACLE_BASE} oracle.install.db.InstallEdition=EE oracle.install.db.OSDBA_GROUP=dba oracle.install.db.OSBACKUPDBA_GROUP=dba oracle.install.db.OSDGDBA_GROUP=dba     oracle.install.db.OSKMDBA_GROUP=dba oracle.install.db.OSRACDBA_GROUP=dba SECURITY_UPDATES_VIA_MYORACLESUPPORT=false DECLINE_SECURITY_UPDATES=true
 
 ```
+![img](assets/images/oracle-19c-installation/11.png)
 
+### Run Script
+Login as root and run two scripts.
+```bash
+su - root
 
+# Run these scripts
+1. /u01/app/oraInventory/orainstRoot.sh
+2. /u01/app/oracle/product/19.0.0/dbhome_1/root.sh
+```
 
+![img](assets/images/oracle-19c-installation/12.png)
