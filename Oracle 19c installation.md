@@ -12,6 +12,10 @@ df -h
 ```
 ![img](assets/images/oracle-19c-installation/1.png)
 
+
+## Oracle 19C Installation Steps
+Follow below steps to install Oracle 19C on Oracle lnux.
+
 ### Install Require package
 
 ```bash
