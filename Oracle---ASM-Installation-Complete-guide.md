@@ -4,7 +4,7 @@ Kernel Parameter
 sysctl -a
 
 User Limits
-ulimit -a
+
 
 id grid
 id oracle
