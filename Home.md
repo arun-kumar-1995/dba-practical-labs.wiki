@@ -6,7 +6,6 @@
  - ASM 
      - [Practical ASM Theory](https://github.com/arun-kumar-1995/dba-practical-labs/wiki/Practical-ASM-Theory)
      - [ASM Installation on oracle standalone](https://github.com/arun-kumar-1995/dba-practical-labs/wiki/ASM-Installation-on-oracle-standalone)
-     
  - Patching
      - [Patching 19.3 to 19.15](https://github.com/arun-kumar-1995/dba-practical-labs/wiki/Patching-19.3-to-19.15)
      - [Patching 19.3 To 19.28](https://github.com/arun-kumar-1995/dba-practical-labs/wiki/Patching-19.3-to-19.28)
