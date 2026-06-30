@@ -6,7 +6,6 @@
 - Install Oracle 19C as Pre-request
   ```bash
 yum install -y oracle-database-preinstall-19c
-
   ```
 ![img](assets/images/asm-installation-standalone/1.png)
 
