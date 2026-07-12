@@ -27,3 +27,11 @@ First we should ask what to tune.
 4. Locking and latching - Locking happens in row and columns (OLPT System). Latch happens on memory
 
 ## Issues Related to Performance tuning.
+
+- 1. **Long Running Query** - Problem with query so this require **SQL Tunning**
+- 2. **Enough Memory**  - Suppose we has added SGA and PGA during creation. Now Database Capacity Increases it will not handle bundle so need to increase parameter. **Instance Tunning.**
+- 3. **Blocking Session** -  Frequently occuring due to poor application design. **Instance + SQL Tunning**
+- 4. Poor connection management - Session and Process. Must keep buffer  **Instance tunning**
+- 5. Full table Scan - Create index or Rebuild Index. **SQL Tunning.**
+- 6. Frequent log Switch - In between (1-5) **Instance + SQL Tunning** 
+
