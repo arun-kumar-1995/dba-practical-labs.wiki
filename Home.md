@@ -3,6 +3,7 @@
      - [Parameter & Password file](https://github.com/arun-kumar-1995/dba-practical-labs/wiki/Parameter-&-Password-file)
      - [Process & Session](https://github.com/arun-kumar-1995/dba-practical-labs/wiki/Process-&-Session)
      - [Archive log](https://github.com/arun-kumar-1995/dba-practical-labs/wiki/Archive-log)
+     - [User Administration](https://github.com/arun-kumar-1995/dba-practical-labs/wiki/User-Administration)
  - ASM 
      - [Practical ASM Theory](https://github.com/arun-kumar-1995/dba-practical-labs/wiki/Practical-ASM-Theory)
      - [ASM Installation on oracle standalone](https://github.com/arun-kumar-1995/dba-practical-labs/wiki/ASM-Installation-on-oracle-standalone)
