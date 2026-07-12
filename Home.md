@@ -17,3 +17,5 @@
      - [Oracle + ASM Installation Complete guide](https://github.com/arun-kumar-1995/dba-practical-labs/wiki/Oracle---ASM-Installation-Complete-guide)
  - Upgradation
      - [Upgradation from 12R2 to 19c](https://github.com/arun-kumar-1995/dba-practical-labs/wiki/Upgradation-from-12R2-to-19c)
+ - Performance Tuning
+     - [Performance tunning theory](https://github.com/arun-kumar-1995/dba-practical-labs/wiki/Performance-tunning-theory)
