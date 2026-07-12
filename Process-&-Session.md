@@ -1,4 +1,4 @@
-- ## How to check total/active/inactive session?
+- ## Q.  How to check total/active/inactive session?
   To identify active, inactive session i will query V$SESSION and filter on column status with ACTIVE or INACTIVE;
 
 ```sql
@@ -31,7 +31,7 @@ WHERE status 'INACTIVE' AND username IS NOT NULL;
 
 ![img](assets/images/19c-pactical/7.png)
 
-- ## How to identify and kill inactive session?
+- ## Q.  How to identify and kill inactive session?
 
 To identify INACTIVE session i will query V$SESSION and apply filter on status column and will select SID and SERIAL#<br>
 Once i get sid and serial# i will execute command ALTER SESSION.
@@ -49,7 +49,7 @@ ALTER SYSTEM KILL SESSION 'sid,serial#' IMMEDIATE;
 
 ![img](assets/images/19c-pactical/5.png)
 
-- ## How to kill multiple inactive session via script?
+- ## Q.  How to kill multiple inactive session via script?
 
 ```sql
 -- Create Script directory
@@ -82,7 +82,7 @@ sqlplus / as sysdba
 
 ![img](assets/images/19c-pactical/6.png)
 
-## How do you identify blocking and blocked sessions?
+## Q.  How do you identify blocking and blocked sessions?
 
 ```sql
 COL BLOCKED_SID FORMAT 999 HEADING 'BLOCKED ID'
@@ -109,7 +109,7 @@ WHERE bs.blocking_session IS NOT NULL;
 
 ![img](assets/images/19c-pactical/8.png)
 
-## Commands to check blocking session?
+## Q.  Commands to check blocking session?
 
 To identify Blocking Session I will query v$session and apply filter on blocking session.
 
@@ -122,7 +122,7 @@ WHERE blocking_session IS NOT NULL;
 
 ```
 
-## How to increase process parameters?
+## Q.  How to increase process parameters?
 
 ```sql
 SET LINE 100
